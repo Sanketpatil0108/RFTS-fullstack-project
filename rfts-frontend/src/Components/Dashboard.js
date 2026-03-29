@@ -38,7 +38,7 @@ function Dashboard() {
             <Route path="/" element={<Home />} />
             <Route path="/Home" element={<Home />} />
             <Route path="/CreateIncidents" element={<CreateIncidentForm />} />
-            <Route path="/Reports" element={<Reports />} />
+            <Route path="/Reports/*" element={<Reports />} />
         </Routes>
     </div>
     <Footer />

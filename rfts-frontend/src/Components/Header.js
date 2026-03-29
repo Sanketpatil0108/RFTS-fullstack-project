@@ -1,18 +1,17 @@
 import { MenuItem, Select } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useContext} from "react";
+import GlobalContext from "./GlobalContext";
 
 function Header() {
 
-    const  [role, setRole] = useState(sessionStorage.getItem("userRole") || "Teller");
+    const {role , setRole, userName,} = useContext(GlobalContext);
+    //const  [role, setRole] = useState(sessionStorage.getItem("userRole") || "Teller");
     
     const handleRoleChange = (event) => {
         setRole(event.target.value);
-        sessionStorage.setItem("userRole", event.target.value);
+        //sessionStorage.setItem("userRole", event.target.value);
         console.log("Selected role:", event.target.value);
     }
-    // useEffect(() => {
-    //     sessionStorage.setItem("userRole", role);
-    // }, [role]);
 
   return (
     <div
@@ -35,6 +34,8 @@ function Header() {
 
       {/* RIGHT: Role + Logout */}
       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <span style={{color:"#2e2929"}}>{userName}</span>
+        <span>Role:</span>
         <Select
           value={role}
           onChange={handleRoleChange}
@@ -46,6 +47,12 @@ function Header() {
           </MenuItem>
           <MenuItem value="Internal Reviewer" style={{ color: "black" }}>
             Internal Reviewer
+          </MenuItem>
+          <MenuItem value="BSA Reviewer" style={{ color: "black" }}>
+            BSA Reviewer
+          </MenuItem>
+          <MenuItem value="Risk Compliance Department" style={{ color: "black" }}>
+            Risk Compliance
           </MenuItem>
         </Select>
 
