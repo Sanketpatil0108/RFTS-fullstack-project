@@ -7,13 +7,8 @@ import {
   FormControl,
   InputLabel,
   Select,
-  RadioGroup,
-  FormControlLabel,
-  Radio,
-  Checkbox,
-  Switch,
-  FormLabel,
   Box,
+  Checkbox,
   Typography
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
@@ -26,9 +21,10 @@ function CreateIncidentForm() {
         return new Date().toISOString().split("T")[0];
     };
     const [currentDate, setCurrentDate] = useState(getTodayDate());
+    const [selectedIR, setSelectedIR] = useState("");
     const navigate = useNavigate();
 
-    const [data,setData] = useState({
+    const [formData,setformData] = useState({
         createdBy: "",
         branchName: "",
         dateReported: "",
@@ -39,52 +35,27 @@ function CreateIncidentForm() {
         description: "",
         waitingForDocuments: ""
     })
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        password: "",
-        age: "",
-        gender: "",
-        country: "",
-        bio: "",
-        agree: false,
-        notifications: true,
-        dob: "",
-        file: null
-    });
 
     const handleChange = (e) => {
-        const { name, value, type, checked, files } = e.target;
-
-        setFormData({
-        ...formData,
-        [name]:
-            type === "checkbox"
-            ? checked
-            : type === "file"
-            ? files[0]
-            : value
-        });
+        console.log(e.target.name, e.target.value);
     };
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log(formData);
+        // console.log(formformData);
     };
 
     const handleReset = () => {
-        setFormData({
-        name: "",
-        email: "",
-        password: "",
-        age: "",
-        gender: "",
-        country: "",
-        bio: "",
-        agree: false,
-        notifications: true,
-        dob: "",
-        file: null
+        setformData({
+            createdBy: "",
+            branchName: "",
+            dateReported: "",
+            awareBy: "",
+            customerName: "",
+            accountNumber: "",
+            socialSecurityNumber: "",
+            description: "",
+            waitingForDocuments: ""
         });
     };
     
@@ -96,7 +67,7 @@ function CreateIncidentForm() {
                 onSubmit={handleSubmit}
                 sx={{ maxWidth: '90%', margin: "auto", mt: 5 }}
             >
-                <Typography variant="h5" mb={2}>
+                <Typography variant="h4" mb={2}>
                     Create Incident Form
                 </Typography>
             <Box   display="flex" gap={2}>
@@ -109,7 +80,7 @@ function CreateIncidentForm() {
                 />
                 <TextField 
                     label="Branch Name"
-                    value={data.branchName}
+                    value={formData.branchName}
                     onChange={handleChange}
                     required
                     sx={{width:"100%", margin:"10px 0px 10px 0px"}}
@@ -123,30 +94,33 @@ function CreateIncidentForm() {
                 />
                 <TextField 
                     label="Who made you aware ?"
-                    value={data.awareBy}
+                    value={formData.awareBy}
                     onChange={handleChange}
                     required
                     sx={{width:"100%", margin:"10px 0px 10px 0px"}}
                 />
             </Box>
+                <Typography variant="h6" fontWeight="bold" align="left" >
+                    Customer Details
+                </Typography>
             <Box  display="flex" gap={2}>
                 <TextField 
                     label="Customer Name"
-                    value={data.customerName}
+                    value={formData.customerName}
                     onChange={handleChange}
                     required
                     sx={{width:"100%", margin:"10px 0px 10px 0px"}}
                 />
                 <TextField 
                     label="Account Number"
-                    value={data.accountNumber}
+                    value={formData.accountNumber}
                     onChange={handleChange}
                     required
                     sx={{width:"100%", margin:"10px 0px 10px 0px"}}
                 />
                 <TextField 
                     label="Social Security Number"
-                    value={data.socialSecurityNumber}
+                    value={formData.socialSecurityNumber}
                     onChange={handleChange}
                     required
                     sx={{width:"100%", margin:"10px 0px 10px 0px"}}
@@ -155,25 +129,43 @@ function CreateIncidentForm() {
             <Box  display="flex" gap={3}>
                 <TextField 
                     label="Description"
-                    value={data.description}
+                    value={formData.description}
                     onChange={handleChange}
                     required
                     sx={{width:"100%", margin:"10px 0px 10px 0px"}}
                 />
             </Box>
-
-            {/* Buttons */}
-            <Box mt={3} display="flex" gap={2}>
-                <Button type="submit" variant="contained" color="primary">
-                Submit
+                <Typography variant="h6" fontWeight="bold" align="center" >
+                    RED FLAGS AS PER ISSUE CATEGORY
+                </Typography>
+            <Box  display="flex"  alignItems="center">
+                <Checkbox  label="Waiting for documents" value={formData.waitingForDocuments} onChange={handleChange} sx={{margin:"10px 0px 10px 0px", color:"#105daf", '&.Mui-checked': {color: '#105daf'}}}/>
+                <Typography variant="h8" fontWeight={500} sx={{margin:"10px 0px 10px 0px"}}>
+                        Waiting for Documents/Information
+                </Typography>
+            </Box>
+            <Box  display="flex" gap={3}>
+                <Button variant="contained" color="black"  onClick={() => navigate("/Home")} sx={{color:"white", backgroundColor:"#105daf",height: "35px",   width:"10%", margin:"10px 0px 10px 0px", '&:hover':{backgroundColor:"#cc1414"}}}>
+                    Back
                 </Button>
-                <Button variant="outlined" color="secondary" onClick={handleReset}>
-                Reset
+                <Button variant="contained" color="black " sx={{color:"white", backgroundColor:"#105daf",height: "35px", width:"30%", margin:"10px 0px 10px 40%", '&:hover':{backgroundColor:"#114781"}}}>
+                    Save as Draft 
+                </Button>
+                <FormControl sx={{height: "40px", minWidth: "200px" }}>
+                    <InputLabel sx={{color:"white", fontSize:"15px"}}>SELECT  IR</InputLabel>
+                    <Select value={selectedIR} onChange={(e) => setSelectedIR(e.target.value)} sx={{height:"35px", margin:"10px 0px 10px 0px",color:"white",backgroundColor:"#105daf",'&:hover':{backgroundColor:"#114781"}}}>
+                        <MenuItem value="IR1">IR1</MenuItem>
+                        <MenuItem value="IR2">IR2</MenuItem>
+                        <MenuItem value="IR3">IR3</MenuItem>
+                    </Select>
+                </FormControl>
+                <Button variant="contained" color="black" onSubmit={()=>{handleReset()}} sx={{color:"white", backgroundColor:"#105daf",height: "35px", width:"20%", margin:"10px 0px 10px 0px", '&:hover':{backgroundColor:"#10854e"}}}>
+                    Submit
                 </Button>
             </Box>
         </Box>
-
         </div>
+        
     );
 }
 
