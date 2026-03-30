@@ -1,8 +1,8 @@
-import React from "react";
 import { Button} from "@mui/material";
 import { TextField } from "@mui/material";
+import React from "react";
 
-function Report1({ selectedReport }) {
+function Report3({selectedReport}) {
     const [fromDate, setFromDate] = React.useState("");
     const [toDate, setToDate] = React.useState("");
     return (
@@ -27,10 +27,10 @@ function Report1({ selectedReport }) {
                 Filter
             </Button>
         </div>
-            <h1>Report 1</h1>
-            <p>This is the content of Report 1.</p>
+            <h1>Branch/Dept Report</h1>
+            <p>This is the content of the Branch/Dept Report.</p>
         </div>
     );
 }
 
-export default Report1;
+export default Report3;

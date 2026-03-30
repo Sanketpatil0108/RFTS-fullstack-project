@@ -1,12 +1,12 @@
-import { Button, MenuItem, Select } from "@mui/material";
+import { Button, MenuItem, Select, FormControl, InputLabel } from "@mui/material";
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import Report1 from "./Reports/Report1";
-import Report21 from "./Reports/Report21";
-import Report22 from "./Reports/Report22";
-import Report23 from "./Reports/Report23";
-import Report3 from "./Reports/Report3";
+import IncidentStatusReport from "./Reports/IncidentStatusReport";
+import AssessmentRemarkReport from "./Reports/AssessmentRemarkReport";
+import RedFlagReportIR from "./Reports/RedFlagReportIR";
+import RedFlagReportBSA from "./Reports/RedFlagReportBSA";
+import BranchReport from "./Reports/BranchReport";
 
 
 function Reports() {
@@ -17,56 +17,61 @@ function Reports() {
     return (
     <>
     <div style={{
-        backgroundColor: "gray",
+        backgroundColor: "#f1ebeb",
         display: "flex",
         flexDirection: "row",          // row layout
         justifyContent: "flex-start",  // LEFT alignment horizontally
         alignItems: "center",          // vertical alignment
         gap: "10px",
-        width: "100%",
+        width: "97%",
         maxHeight: "50px",
         padding: "5px 0px 5px 30px",
     }}> 
-        <Button variant="contained"  style={{ backgroundColor: '#273379',height: '30px', margin: '10px'  }}
+        <Button variant="contained"  style={{ fontSize:"14px", width: '230px', backgroundColor: selectedReport === "IncidentStatus" ? "#188029" : "#17837d", height: '30px', margin: '10px'  }}
             onClick={()=>{
-                setSelectedReport("Report1");
-                Navigate("/Reports/Report1")
-            }}>
+                setSelectedReport("IncidentStatus");
+                Navigate("/Reports/IncidentStatus")
+            }}
+            >
            Incident Status Report
         </Button>
-        <Select placeholder="Report 2" label="Report 2" style={{ backgroundColor: '#273379', color: 'white', height: '30px', width: '150px', margin: '10px' }}>   
-            <MenuItem value="report2.1" style={{ color: "black" }}
-                onClick={()=>{
-                    setSelectedReport("Report21");
-                    Navigate("/Reports/Report21")}}>
-                Report 2.1
-            </MenuItem>
-            <MenuItem value="report2.2" style={{ color: "black" }}
-                onClick={()=>{
-                    setSelectedReport("Report22");
-                    Navigate("/Reports/Report22")}}>
-                Report 2.2
-            </MenuItem>
-            <MenuItem value="report2.3" style={{ color: "black" }}
-                onClick={()=>{
-                    setSelectedReport("Report23");
-                    Navigate("/Reports/Report23")
-                }}>
-                Report 2.3
-            </MenuItem>
-        </Select>
-        <Button  variant="contained"  style={{ backgroundColor: '#273379',height: '30px', margin: '10px' }}
+        <FormControl style={{ width: '250px' }}>
+            <InputLabel style={{ fontSize:"14px", color: 'white' }}>RISK COMMITTEE REPORT</InputLabel>
+            <Select placeholder="Risk Committee Report" label="Report 2" style={{ fontSize:"14px", width: "250px",  backgroundColor: selectedReport === "RedFlagReportIR" || selectedReport === "AssessmentRemark" || selectedReport === "RedFlagReportBSA" ? "#188029" : "#17837d", color: 'white', height : '30px', margin: '10px 15px 10px 0px' }}>   
+
+                <MenuItem value="report2.1" style={{ fontSize:"15px",color: "black" }}
+                    onClick={()=>{
+                        setSelectedReport("AssessmentRemark");
+                        Navigate("/Reports/AssessmentRemark")}}>
+                    Assessment Remark Report
+                </MenuItem>
+                <MenuItem value="report2.2" style={{fontSize:"15px", color: "black" }}
+                    onClick={()=>{
+                        setSelectedReport("RedFlagReportIR");
+                        Navigate("/Reports/RedFlagReportIR")}}>
+                    RedFlag Report by IR
+                </MenuItem>
+                <MenuItem value="report2.3" style={{ fontSize:"15px",color: "black" }}
+                    onClick={()=>{
+                        setSelectedReport("RedFlagReportBSA");
+                        Navigate("/Reports/RedFlagReportBSA")
+                    }}>
+                    RedFlag Report by BSA
+                </MenuItem>
+            </Select>
+        </FormControl>
+        <Button  variant="contained"  style={{fontSize:"14px",width: '225px', backgroundColor: selectedReport === "BranchReport" ? "#188029" : "#17837d" , height: '30px', margin: '10px' }}
         onClick={()=>{
-                setSelectedReport("Report3");
-                Navigate("/Reports/Report3")
+                setSelectedReport("BranchReport");
+                Navigate("/Reports/BranchReport")
             }}>
-            Branch Report
+            Branch/Dept Report
         </Button>
     </div>
     
      {/* Heading and download buttons */}
     <div style={{
-        backgroundColor: "#e95cc6",
+        backgroundColor: "#fafafa",
         display: "flex",
         flexDirection: "row",          // row layout
         justifyContent: "flex-start",  // LEFT alignment horizontally
@@ -84,13 +89,13 @@ function Reports() {
         </div>
     </div>
 
-    <div style={{ backgroundColor: '#5f5a5a', width: "100%"}}>
+    <div style={{ backgroundColor: '#fafafa', width: "100%"}}>
         <Routes>
-            <Route path="/Report1" element={<Report1 selectedReport={selectedReport}/>} />
-            <Route path="/Report21" element={<Report21 selectedReport={selectedReport}/>} />
-            <Route path="/Report22" element={<Report22 selectedReport={selectedReport}/>} />
-            <Route path="/Report23" element={<Report23 selectedReport={selectedReport}/>} />
-            <Route path="/Report3" element={<Report3 selectedReport={selectedReport}/>} />
+            <Route path="/IncidentStatus" element={<IncidentStatusReport selectedReport={selectedReport}/>} />
+            <Route path="/AssessmentRemark" element={<AssessmentRemarkReport selectedReport={selectedReport}/>} />
+            <Route path="/RedFlagReportIR" element={<RedFlagReportIR selectedReport={selectedReport}/>} />
+            <Route path="/RedFlagReportBSA" element={<RedFlagReportBSA selectedReport={selectedReport}/>} />
+            <Route path="/BranchReport" element={<BranchReport selectedReport={selectedReport}/>} />
         </Routes>
     </div>
     </>

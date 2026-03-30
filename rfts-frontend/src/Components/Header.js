@@ -1,4 +1,4 @@
-import { MenuItem, Select } from "@mui/material";
+import { MenuItem, Select, Button } from "@mui/material";
 import { useContext} from "react";
 import GlobalContext from "./GlobalContext";
 
@@ -16,14 +16,18 @@ function Header() {
   return (
     <div
       style={{
-        backgroundColor: "#1c0ee0e1",
-        color: "#ffffff",
+        backgroundColor: "#a6a4c0",
+        color: "#0a0000",
         height: "50px",
         fontSize: "18px",
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
         padding: "0 15px",
+        fontWeight: "bold",
+        position: "sticky",
+        top: 0,
+        zIndex: 1000,
       }}
     >
       {/* LEFT: Logo + Title */}
@@ -40,7 +44,7 @@ function Header() {
           value={role}
           onChange={handleRoleChange}
           size="small"
-          style={{ color: "white", width: "140px", height: "25px", }}
+          style={{ color: "black", width: "140px", height: "25px", }}
         >
           <MenuItem value="Teller" style={{ color: "black" }}>
             Teller
@@ -56,18 +60,25 @@ function Header() {
           </MenuItem>
         </Select>
 
-        <button
-          style={{
-            backgroundColor: "#d41717",
+        <Button
+          sx={{
+            backgroundColor: "#17837d",
             color: "white",
-            borderRadius: "8px",
+            size: "small",
+            fontSize: "10px",
+            borderRadius: "5px",
             padding: "5px 10px",
             cursor: "pointer",
             border: "none",
+            '&:hover': {
+              backgroundColor: "#a73030",
+            }
+          }}
+          onClick={() => {
           }}
         >
           Logout
-        </button>
+        </Button>
       </div>
     </div>
   );

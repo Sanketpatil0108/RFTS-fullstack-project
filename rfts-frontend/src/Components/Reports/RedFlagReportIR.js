@@ -2,7 +2,7 @@ import { Button} from "@mui/material";
 import { TextField } from "@mui/material";
 import React from "react";
 
-function Report21({selectedReport}) {
+function    Report22({selectedReport}) {
     const [fromDate, setFromDate] = React.useState("");
     const [toDate, setToDate] = React.useState("");
     return (
@@ -27,11 +27,9 @@ function Report21({selectedReport}) {
                     Filter
                 </Button>
             </div>
-            <h1>Report 2.1</h1>
-            <p>This is the content of Report 2.1.</p>
+            <h1>RedFlag Report by IR</h1>
         </div>
     );
-
 }
 
-export default Report21;
+export default Report22;

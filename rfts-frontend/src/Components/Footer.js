@@ -13,6 +13,9 @@ function Footer() {
         textAlign: "center",
         padding: "10px",
         fontSize: "15px",
+        position: "fixed",
+        bottom: 0,
+        zIndex: 1000,
       }}
     >
       © {new Date().getFullYear()} RFTS | All rights reserved

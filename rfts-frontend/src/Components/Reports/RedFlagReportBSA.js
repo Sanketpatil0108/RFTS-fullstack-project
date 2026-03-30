@@ -28,8 +28,8 @@ function Report23({selectedReport}) {
                 </Button>
             </div>
 
-            <h1>Report 2.3</h1>
-            <p>This is the content of Report 2.3.</p>
+            <h1>RedFlag Report by BSA</h1>
+            <p>This is the content of the RedFlag Report by BSA.</p>
         </div>
     );
 }
